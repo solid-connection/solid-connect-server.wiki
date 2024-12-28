@@ -96,4 +96,4 @@ spring: 
 상속을 하자니 '한번뿐인 상속의 기회'를 테스트 컨테이너에 사용하기도 아깝다는 생각이 들었습니다. <br>
 따라서 컨테이너를 Configuration으로 등록하고, 필요한 곳에서 사용할 수 있도록 커스텀 어노테이션을 만들어주도록 했습니다. <br>
 
-구현 방법은 이 PR을 참고하면 됩니다👍 #
+구현 방법은 [이 PR](https://github.com/solid-connection/solid-connect-server/pull/138)을 참고하면 됩니다👍
