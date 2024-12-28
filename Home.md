@@ -1,1 +1,10 @@
-Welcome to the solid-connect-server wiki!
+안녕하세요👋 솔리드 커넥션 서버 위키입니다.
+위키에서는 신규 개발자를 위한 온보딩이나, 기술 블로그를 정리합니다.
+
+### 온보딩
+- [개발 환경 세팅](https://github.com/solid-connection/solid-connect-server/wiki/개발-환경-세팅)
+- [OCI 이용 방법](https://github.com/solid-connection/solid-connect-server/wiki/OCI-이용-방법)
+
+### 기술 블로그
+- [Flyway로 데이터베이스 마이그레이션 관리하기](https://github.com/solid-connection/solid-connect-server/wiki/Flyway로-데이터베이스-마이그레이션-관리하기)
+- [TestContainers 도입기](https://github.com/solid-connection/solid-connect-server/wiki/TestContainer)
