@@ -8,22 +8,23 @@
 Flyway는 데이터베이스 스키마를 버전 관리하고, 변경 사항을 자동으로 적용하는 도구입니다. JPA를 사용하는 환경에서도 Flyway를 통해 데이터베이스 변경 사항을 명시적으로 관리할 수 있습니다.
 
 # Flyway 설정
-Flyway는 properties.yml 파일에 설정합니다. 아래 예시를 참고해 Flyway 관련 설정이 제대로 되었는지 확인하세요.
+Flyway는 properties.yml 파일에 설정합니다. Flyway 설정은 다음과 같은 형식으로 구성됩니다.
 
 ```
 flyway:
-  url: jdbc:mysql://localhost:3306/your_database
-  user: your_user
-  password: your_password
+  enabled: true
   locations: classpath:db/migration
+  user: db_user
+  password: db_password
   baseline-on-migrate: true
-  validate-on-migrate: true
 ```
 
 | 설정  키| 설명 |
 | -- | -- |
-| flyway.url | 데이터베이스 연결 URL. JDBC 형식을 사용하며, 대상 데이터베이스를 지정합니다. |
-
+| flyway.enabled | Flyway 사용 설정 |
+| flyway.enabled | Flyway 사용 설정 |
+| flyway.enabled | Flyway 사용 설정 |
+| flyway.enabled | Flyway 사용 설정 |
 
 # JPA 엔티티 변경과 Flyway 마이그레이션
 ## JPA 엔티티 변경
