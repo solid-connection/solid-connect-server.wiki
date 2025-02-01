@@ -27,7 +27,7 @@
   - 이 브랜치의 코드를 토대로 배포되는 서버가 스테이지 서버이다.
   - QA가 된 이후에야 100% 동작하는 브랜치에 머지한다.
 
-# 채택한 전략 : GitHub Flow
+# 채택한 전략 : Git Flow
 
 <image src="https://github.com/user-attachments/assets/e0d0e73f-c231-4f36-bea1-2fa3783cc2b8" width="500"> </image>
 
