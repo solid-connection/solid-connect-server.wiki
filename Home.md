@@ -10,4 +10,4 @@
 ### 기술 블로그
 - [Flyway로 데이터베이스 마이그레이션 관리하기](https://github.com/solid-connection/solid-connect-server/wiki/Flyway로-데이터베이스-마이그레이션-관리하기)
 - [TestContainers 도입기](https://github.com/solid-connection/solid-connect-server/wiki/TestContainer)
-- [[Spring Security 동작 원리](https://github.com/solid-connection/solid-connect-server/wiki/Spring-Security-%EB%8F%99%EC%9E%91-%EC%9B%90%EB%A6%AC)]
+- [Spring Security 동작 원리](https://github.com/solid-connection/solid-connect-server/wiki/Spring-Security-%EB%8F%99%EC%9E%91-%EC%9B%90%EB%A6%AC)
