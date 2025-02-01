@@ -44,3 +44,7 @@ GitHub Flow는 우리가 원하는 사항을 모두 만족한다 😇
 하지만 필자의 과거 경험에 의하면, 문제가 없을 것이라 생각한 코드들에서 에러가 발생해서 급하게 hotfix를 하다가 꼬인 적이 있다🥲 <br>
 develop과 release 브랜치를 둠으로써 우리의 운영 환경이 더 안전해질 것이라 생각한다.
 
+<br>
+
+ref. https://techblog.woowahan.com/2553/
+ref. https://nvie.com/posts/a-successful-git-branching-model/
