@@ -33,9 +33,33 @@
 
 GitHub Flow는 우리가 원하는 사항을 모두 만족한다 😇
 
-- 동작이 100% 보장되는 브랜치 : master (default)
-- 기능을 시작/merge 할 브랜치 : develop
+- 동작이 100% 보장되는 브랜치 : master
+- 기능을 시작/merge 할 브랜치 : develop (default)
 - 스테이지 단계의 브랜치 : release
+
+# Git Flow로 작업하기
+
+우리 팀의 브랜치 전략은 git flow을 따른다. 
+
+- feature 브랜치
+  - git flow에서는 feature 브랜치라고 하지만, 실질적으로 feature, refactor, chore 등 코드 변경이 일어나는 각각의 브랜치를 칭한다.
+  - fork한 레포지토리에서 생성해서 develop 브랜치에 머지한다. 
+- develop 브랜치
+  - 변경 사항이 있을 때, 새로운 브랜치를 생성하는 기반이 되는 브랜치
+  - PR 머지의 타겟이 되는 default 브랜치
+  - feature 브랜치는 develop 브랜치에 스쿼시 머지한다.
+- release 브랜치
+  - 새로운 배포를 준비하기 위한 브랜치
+  - develop 브랜치에 머지된 커밋들을 주기적으로 머지한다.
+  - release를 트리거해서 stage 서버가 배포된다.
+- master 브랜치
+  - 운영 서버 cd를 트리거하는 브랜치
+  - release 브랜치에서 반드시 동작이 확인되는 것들만 머지한다.
+  - tag와 release 기능을 사용해서 버전을 표시한다.
+- hotfix 브랜치
+  - master 브랜치의 버그를 수정하기 위한 브랜치
+  - master 브랜치에 머지하고, 코드의 동기화를 위해서 develop에도 머지한다.
+
 
 # 우려되는 점..?
 
