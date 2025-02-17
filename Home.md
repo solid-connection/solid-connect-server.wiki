@@ -4,6 +4,7 @@
 
 ### 온보딩
 - [개발 환경 세팅](https://github.com/solid-connection/solid-connect-server/wiki/개발-환경-세팅)
+- [브랜치 전략](https://github.com/solid-connection/solid-connect-server/wiki/Git-Flow-브랜치-전략)
 - [OCI 이용 방법](https://github.com/solid-connection/solid-connect-server/wiki/OCI-이용-방법)
 - [인프라 구조도](https://github.com/solid-connection/solid-connect-server/wiki/솔리드커넥션-인프라-구성)
 
