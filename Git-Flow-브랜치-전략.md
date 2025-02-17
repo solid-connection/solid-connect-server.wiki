@@ -6,7 +6,7 @@ GitHub Flow에서 Git Flow로 브랜치 전략을 변경하게 된 계기는 [�
 
 ---
 
-<image src="https://velog.velcdn.com/images/gmlstjq123/post/04588f97-e776-4829-a519-58f7c93b6c4a/image.png" width="700"> </image>
+<image src="https://github.com/user-attachments/assets/e0d0e73f-c231-4f36-bea1-2fa3783cc2b8" width="500"> </image>
 
 
 # 1. Feature 브랜치
