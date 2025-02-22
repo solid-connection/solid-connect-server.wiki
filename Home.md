@@ -7,6 +7,7 @@
 - [브랜치 전략](https://github.com/solid-connection/solid-connect-server/wiki/Git-Flow-브랜치-전략)
 - [OCI 이용 방법](https://github.com/solid-connection/solid-connect-server/wiki/OCI-이용-방법)
 - [인프라 구조도](https://github.com/solid-connection/solid-connect-server/wiki/솔리드커넥션-인프라-구성)
+- [개발 컨벤션 정리](https://github.com/solid-connection/solid-connect-server/wiki/개발-컨벤션-정리)
 
 ### 기술 블로그
 - [Flyway로 데이터베이스 마이그레이션 관리하기](https://github.com/solid-connection/solid-connect-server/wiki/Flyway로-데이터베이스-마이그레이션-관리하기)
