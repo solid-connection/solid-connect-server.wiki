@@ -7,7 +7,7 @@ TestContainers의 개념과 도입하게 된 배경을 정리합니다.
 # 도입 배경
 
 첫째로, **테스트 환경과 개발 환경의 일치**를 위해서입니다. <br>
-우리 팀은 H2와 MySQL의 차이로 인해 테스트 코드가 동작하지 않는 [문제](https://github.com/solid-connection/solid-connect-server/discussions/117)를 겪었습니다. <br> 
+우리 팀은 H2와 MySQL의 차이로 인해 테스트 코드가 동작하지 않는 문제를 겪었습니다. ([트러블 슈팅 링크](https://github.com/solid-connection/solid-connect-server/discussions/117))<br> 
 이를 해결할 필요가 있습니다.
 
 둘째로, **Redis의 기능을 포함해서 테스트**하기 위해서입니다. <br>
