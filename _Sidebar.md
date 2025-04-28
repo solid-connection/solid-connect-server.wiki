@@ -7,7 +7,7 @@
 
 # 기술 블로그
 - [🪽 Flyway로 DB 마이그레이션 관리하기](https://github.com/solid-connection/solid-connect-server/wiki/Flyway%EB%A1%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98-%EA%B4%80%EB%A6%AC%ED%95%98%EA%B8%B0)
-- [🐳 TestContainers 도입기](https://github.com/solid-connection/solid-connect-server/wiki/TestContainer)
+- [🐳 TestContainers 도입기](https://github.com/solid-connection/solid-connect-server/wiki/TestContainers-도입기)
 - [🔑 Spring Security 동작 원리](https://github.com/solid-connection/solid-connect-server/wiki/Spring-Security-%EB%8F%99%EC%9E%91-%EC%9B%90%EB%A6%AC)
 - [🔧 GitFlow로 브랜치 전략 변경하기](https://github.com/solid-connection/solid-connect-server/wiki/Git-Flow%EB%A1%9C-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5-%EB%B3%80%EA%B2%BD%ED%95%98%EA%B8%B0)
 - [🪵 메트릭과 로그 수집](https://github.com/solid-connection/solid-connect-server/wiki/%EB%A9%94%ED%8A%B8%EB%A6%AD%EA%B3%BC-%EB%A1%9C%EA%B7%B8-%EC%88%98%EC%A7%91)
