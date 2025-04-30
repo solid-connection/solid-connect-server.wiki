@@ -113,21 +113,23 @@ GitHub의 보안 정책상, fork된 레포지토리에서 발생한 PR에 대해
 
 ---
 
-# 해결 방법 고민 과정
+# 해결 과정
 
-문제를 해결하기 위해 고민한 방법들은 다음과 같다.
-- ci 용 프로파일을 만들고, 서브모듈(resources/secret)이 아니라 resources/의 하위에 위치시킨다.
-	- 아주 직관적인 해결방법
-	- 하지만 resources/ 하위에 application.yml 뿐 아니라 application-ci.yml 이 있게 된다는건 뭔가 거슬린다...
-	- 그리고 ci를 위한 변수가 test를 위한 변수와 뭐가 다르지..?
-	  그냥 application-test 로의 분리가 더 나을것 같기도 하다.
-- application-test.yml 을 따로 분리하고, test/resources/ 하위에 위치시킨다.
-	- 다른 환경들(dev, prod, stage)과는 다른 예외적인 설정 → 한 번 더 생각하게 한다.
-- `fork한 레포의 feature → 팀 레포의 develop`으로 정해뒀던 브랜치 전략을
-  `팀 레포의 feature → 팀 레포의 develop`으로 바꿔서, ci 시에 서브모듈에 체크아웃하게 한다.
-	- ci 스크립트나 환경변수 파일을 변경하지 않아도 되므로 간편하다.
-	- 팀원들에게 변경의 이유만 잘 전달하면 된다!
-	- 하지만 ci 를 위해 시크릿 레포에 체크아웃하는것 자체가 맞는건가? 하는 의문이 든다.
+기존의 방식을 바꿔야 ci를 도입할 수 있을 것이므로, [디스커션](https://github.com/solid-connection/solid-connect-server/discussions/257)을 열어 팀원들의 의견을 구했다.
 
+내가 제시한 문제 해결 방법은 아래와 같다.
+
+1. ci profile 을 만들고, 이때 사용할 변수들을 서브 모듈이 아니라 resources/ 하위에 두기
+    - 장점: 가장 직관적이다.
+    - 단점: 기존에 resources/에는 오직 application.yml만 있어 구조가 명확했는데, 여기에 application-ci.yml이 추가되면 어색하다.
+    - 의문: “ci”가 prod, dev 와 같이 또 다른 profile이 될 수 있을까?
+2. 테스트 관련 변수를 application-test.yml로 분리하고 test/resources/로 옮기기
+    - 장점: dev·stage·prod 환경과 달리 ‘테스트 전용’이라는 예외적 위치가 명확해져, 설정 의도가 분명해진다.
+    - 단점: 테스트 설정만 별도 디렉토리에 두면 다른 환경과 관리 방식이 달라져 한 번 더 구조를 인지해야 한다.
+3. 브랜치 전략 변경: 포크 대신 팀 레포에서 feature 브랜치 생성
+    - 변경 전: 포크한 레포의 feature → 팀 레포의 develop
+    - 변경 후: 팀 레포의 feature → 팀 레포의 develop
+    - 장점: ci 실행 시 서브모듈 체크아웃에 필요한 secret이 정상 전달되어, 스크립트나 환경 변수 파일을 건드릴 필요 없이 바로 해결된다.
+    - 의문: ci를 위해서 서브모듈에 체크아웃하게 하는게 보안상 타당할까?
 
 
