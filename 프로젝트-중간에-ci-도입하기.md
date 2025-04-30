@@ -75,7 +75,7 @@ jobs:
 - JDK 17과 Gradle을 사용해서 빌드 후
 - 테스트 결과를 코멘트로 작성
 
-정석적인 ci 과정이라 생각했으나, 계속해서 ConfigDataResourceNotFoundException 예외가 발생했다.
+정석적인 ci 과정이라 생각했으나, `./gradlew build` 명령어에서 계속해서 ConfigDataResourceNotFoundException 예외가 발생했다.
 ```
 Caused by: org.springframework.boot.context.config.ConfigDataResourceNotFoundException at
 ConfigDataResourceNotFoundException.java:97
