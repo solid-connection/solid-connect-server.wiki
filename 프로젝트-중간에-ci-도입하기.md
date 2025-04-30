@@ -75,39 +75,45 @@ jobs:
 - JDK 17과 Gradle을 사용해서 빌드 후
 - 테스트 결과를 코멘트로 작성
 
-정석적인 ci 과정이라 생각했으나, `./gradlew build` 명령어에서 계속해서 ConfigDataResourceNotFoundException 예외가 발생했다.
+정석적인 ci 과정이라 생각했으나, `./gradlew build`를 실행할 때 <br>
+test containers를 사용하는 테스트들에서 ConfigDataResourceNotFoundException 예외가 발생했다.<br>
 ```
 Caused by: org.springframework.boot.context.config.ConfigDataResourceNotFoundException at
 ConfigDataResourceNotFoundException.java:97
 ```
 
----
-
-
-## 후보 2 - 서브모듈 check out 실패
-`./gradlew build` 명령어가 로컬에서는 정상 작동했다.
-하지만 ci 에서는 문제가 있었으니,.. 서브모듈 check out이 실패했을수도 있겠다 생각했다.
-
-결론적으로 이 부분이 문제가 되고 있는게 맞았다!
-그런데 원인이 복합적으로 존재했다.
-- 서브모듈 체크아웃에 사용되는 토큰은 깃허브 액션의 secret에 저장되어있다.
-- 우리 팀의 브랜치 정책에 의해서, 팀 레포에는 develop/release/main 브랜치만 존재한다.
-  feature 는 'fork한 레포지토리'에서 새로 생성한다.
-  따라서 ci 는 'fork한 레포의 브랜치'로부터 '우리 팀 레포의 develop 브랜치'로의 병합을 대상으로 한다.
-- 그런데 [깃허브 액션 secret](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions#using-secrets-in-a-workflow)의 정책을 보면, 
-  **fork한 레포로부터 트리거된 워크플로우에는 secret 이 전달되지 않는다**고 한다.
-
-<img src="https://github.com/user-attachments/assets/78b0cd36-b447-4e2c-ac50-aee10d19cc6e" width="500">
 
 ---
+
+# 문제 원인
+
+위 ci 스크립트와 기존의 방식이 맞물리지 않아 테스트 컨테이너를 사용하는 테스트들이 동작하지 않았다. <br>
+
+**기존 방식 1️⃣ - 브랜치 전략** <br>
+우리 팀은 아래와 같은 브랜치 전략을 따르고 있다. <br>
+1/ 팀 레포에는 develop/release/main 브랜치만 존재한다. <br>
+2/ feature 는 'fork한 레포지토리'에서 새로 생성한다. <br>
+3/ 새로운 PR을 만들 때는 fork 레포의 브랜치 → 팀 레포의 develop 브랜치로 만든다. <br>
+
+**기존 방식 2️⃣ - 서브모듈을 사용한 test profile 환경변수 관리** <br>
+우리 팀은 서브모듈을 활용해 application-xxx.yml과 같은 파일로 환경별 변수를 관리하고 있다. <br>
+예를 들어, 테스트 환경에 대해서는 application-db.yml 파일에 Testcontainers 설정이 포함되어 있다. <br>
+테스트 컨테이너를 사용하는 @ActiveProfiles("test")가 실행되기 위해서는, 이 내용이 읽혀야한다. <br>
+
+**기존 방식 3️⃣ - 서브모듈에 체크아웃하기 위한 토큰 저장 방법** <br>
+서브모듈에 체크아웃하기 위해서는 private repository 접근 권한이 있는 토큰이 필요하다.  <br>
+우리 프로젝트에서는 이 토큰을 GitHub Actions의 secret에 저장하고 있다. <br>
+
+**💣 이 모든 요소가 종합적으로 맞물려 발생한 결과** <br>
+GitHub의 보안 정책상, fork된 레포지토리에서 발생한 PR에 대해서는 GitHub Action의 secret이 전달되지 않는다. <br> <br>
+그 결과,
+- 우리 브랜치 정책을 따르는 PR들은 fork 레포에서 발생한 PR인데 → 1️⃣
+- 이 PR은 GitHub Action의 secret에 접근할 수 없으므로, 서브모듈에 체크아웃할 수 없기에 → 3️⃣
+- 서브모듈을 사용해야만 작동하는 test containers와 관련된 테스트들을 실행할 수 없다. → 2️⃣
+
+---
+
 # 해결 방법 고민 과정
-글의 시작에서 언급했던, 'GitHub action에서 test containers를 사용하기 위해서는 별도의 설정을 하지 않아도 된다'라고 한 test containers의 공식문서는 결국 옳았다..! 😲
-
-문제가 되었던 부분은, 
-- 우리 팀의 브랜치 전략
-- 우리 팀의 환경 변수 관리 방법
-- 이들을 모두 지키며 ci 스크립트를 작성하는 것
-이들이 공존할 수 없다는 사실이었다.
 
 문제를 해결하기 위해 고민한 방법들은 다음과 같다.
 - ci 용 프로파일을 만들고, 서브모듈(resources/secret)이 아니라 resources/의 하위에 위치시킨다.
