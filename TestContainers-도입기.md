@@ -70,11 +70,11 @@ public class MySQLTestContainer {
 ## 방법 2 : yml
 ```yml
 spring: 
-    datasource: 
-          url: jdbc:tc:mysql:8.0:///test    // ❗️tc url 설정
-          driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
-           username: test 
-           password: test
+  datasource: 
+    url: jdbc:tc:mysql:8.0:///test    // ❗️tc url 설정
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+    username: test 
+    password: test
 ```
 - jdbc를 사용할 수 있는 데이터베이스의 경우, url 설정만으로 테스트 컨테이너를 사용할 수 있습니다.
 - JDBC URL이 `jdbc:tc:`로 시작하면, TestContainers의 특수 JDBC 드라이버가 활성화됩니다.
