@@ -9,7 +9,7 @@
 - [🪽 Flyway로 DB 마이그레이션 관리하기](https://github.com/solid-connection/solid-connect-server/wiki/Flyway%EB%A1%9C-DB-%ED%98%95%EC%83%81%EA%B4%80%EB%A6%AC%ED%95%98%EA%B8%B0)
 - [🐳 TestContainers 도입기](https://github.com/solid-connection/solid-connect-server/wiki/TestContainers-도입기)
 - [🔑 Spring Security 동작 원리](https://github.com/solid-connection/solid-connect-server/wiki/Spring-Security-%EB%8F%99%EC%9E%91-%EC%9B%90%EB%A6%AC)
-- [🔧 브랜치 전략 변경 1) ‐ Git Flow로 변경](https://github.com/solid-connection/solid-connect-server/wiki/브랜치-전략-변경기-1-%E2%80%90-Git-Flow로-변경)
+- [🔧 브랜치 전략 변경 1) ‐ Git Flow로 변경](https://github.com/solid-connection/solid-connect-server/wiki/브랜치-전략-변경기1%E2%80%90Git-Flow로-변경)
 - [🪵 메트릭과 로그 수집](https://github.com/solid-connection/solid-connect-server/wiki/%EB%A9%94%ED%8A%B8%EB%A6%AD%EA%B3%BC-%EB%A1%9C%EA%B7%B8-%EC%88%98%EC%A7%91)
 - [🍂 e2e 테스트, 그때는 맞고 지금은 틀린 이유](https://github.com/solid-connection/solid-connect-server/wiki/e2e-테스트,-그때는-맞고-지금은-틀린-이유)
 - [🚘 프로젝트 중간에 ci 도입하기](https://github.com/solid-connection/solid-connect-server/wiki/프로젝트-중간에-ci-도입하기)
