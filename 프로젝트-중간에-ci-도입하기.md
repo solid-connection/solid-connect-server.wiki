@@ -104,12 +104,12 @@ ConfigDataResourceNotFoundException.java:97
 서브모듈에 체크아웃하기 위해서는 private repository 접근 권한이 있는 토큰이 필요하다.  <br>
 우리 프로젝트에서는 이 토큰을 GitHub Actions의 secret에 저장하고 있다. <br>
 
-**💣 이 모든 요소가 종합적으로 맞물려 발생한 결과** <br>
-GitHub의 보안 정책상, fork된 레포지토리에서 발생한 PR에 대해서는 GitHub Action의 secret이 전달되지 않는다. <br> <br>
+**깃허브 보안 정책** <br>
+fork된 레포지토리에서 발생한 PR에 대해서는 GitHub Action의 secret이 전달되지 않는다. <br> <br>
 그 결과,
-- 우리 브랜치 정책을 따르는 PR들은 fork 레포에서 발생한 PR인데 → 1️⃣
-- 이 PR은 GitHub Action의 secret에 접근할 수 없으므로, 서브모듈에 체크아웃할 수 없기에 → 3️⃣
-- 서브모듈을 사용해야만 작동하는 test containers와 관련된 테스트들을 실행할 수 없다. → 2️⃣
+- 우리 브랜치 정책을 따르는 PR들은 fork 레포에서 발생한 PR인데 → 기존 방식 1️⃣
+- 이 PR은 GitHub Action의 secret에 접근할 수 없으므로, 서브모듈에 체크아웃할 수 없기에 → 기존 방식 3️⃣
+- 서브모듈을 사용해야만 작동하는 test containers와 관련된 테스트들을 실행할 수 없다. → 기존 방식 2️⃣
 
 ---
 
