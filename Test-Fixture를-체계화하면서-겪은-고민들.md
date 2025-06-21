@@ -124,6 +124,7 @@ public class SiteUserFixture {
     }
 ```
 
+관련 구현 pr들 : [University](https://github.com/solid-connection/solid-connect-server/pull/313), [SiteUser](https://github.com/solid-connection/solid-connect-server/pull/319), [Score](https://github.com/solid-connection/solid-connect-server/pull/325), [Application](https://github.com/solid-connection/solid-connect-server/pull/329), [Community](https://github.com/solid-connection/solid-connect-server/pull/335)
 # 적용 이유
 ### 1. fixture는 테스트 간에 공유되지 않아야 한다 <br>
 BaseIntegrationTest에서 static 필드로 데이터를 공유할 때 가장 큰 문제는, 테스트 실행 순서나 상태 변화에 따라 테스트가 의도치 않게 깨지는 일이 발생한다는 점이었다. <br>
