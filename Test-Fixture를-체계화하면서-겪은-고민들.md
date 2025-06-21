@@ -1,6 +1,6 @@
 # 개요
 신규 개발자로 팀에 합류한 뒤, 테스트 코드의 일관성과 품질을 높이기 위해 다양한 리팩토링을 진행해왔다. <br>
-초기에는 논의 끝에 단위 테스트 → BDD Mockito 기반 통합 테스트로 테스트 전략을 정했고, <br>
+초기 논의 끝에 단위 테스트 → BDD Mockito 기반 통합 테스트로 테스트 전략을 정했고, <br>
 이에 맞춰 테스트 데이터 설정 방식도 도메인 객체를 생성하는 함수를 제공하는 형태로 fixture를 제공하도록 리팩토링했다. <br>
 
 초기 관련 논의들 : [BDD Mockito vs Mockito](https://github.com/solid-connection/solid-connect-server/discussions/134), [mock 을 사용한 단위 테스트 vs 통합 테스트](https://github.com/solid-connection/solid-connect-server/discussions/136), [테스트 코드 패키지 구조 변경](https://github.com/solid-connection/solid-connect-server/discussions/145)
