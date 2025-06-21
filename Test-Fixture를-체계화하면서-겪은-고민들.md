@@ -39,7 +39,7 @@
 ```
 
 이 방식은 독립적인 테스트를 구성하기엔 좋았지만, 필드 하나만 바뀌어도 수십 개 테스트에서 관련 메서드들을 수정해주어야 했다. <br>
-유저 관련 컬럼 두 개를 삭제하는 pr이었는데 테스트 코드 관련 클래스 파일 23개를 수정하는 파급효과가 있었다 😰 [관련 PR 링크](https://github.com/solid-connection/solid-connect-server/pull/275) <br> <br>
+유저 관련 컬럼 두 개를 삭제하는 pr이었는데 테스트 코드 관련 클래스 파일 23개를 수정하는 파급효과가 있었다 😰 [관련 PR 링크](https://github.com/solid-connection/solid-connect-server/pull/275#pullrequestreview-2752089028) <br> <br>
 
 # 문제 상황 2
 
