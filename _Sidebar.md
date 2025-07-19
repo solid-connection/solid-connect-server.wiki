@@ -18,3 +18,4 @@
 - [🔧 브랜치 전략 변경 2) ‐ 우리 팀만의 전략으로](https://github.com/solid-connection/solid-connect-server/wiki/브랜치-전략-변경기2%E2%80%90우리-팀만의-전략으로)
 - [⛰️ K6 선택 이유와 주요 성능 지표](https://github.com/solid-connection/solid-connect-server/wiki/K6-선택-이유와-주요-성능-지표)
 - [🤔 Test Fixture를 체계화하면서 겪은 고민들](https://github.com/solid-connection/solid-connect-server/wiki/Test-Fixture%EB%A5%BC-%EC%B2%B4%EA%B3%84%ED%99%94%ED%95%98%EB%A9%B4%EC%84%9C-%EA%B2%AA%EC%9D%80-%EA%B3%A0%EB%AF%BC%EB%93%A4)
+- [⚙️ 성능 테스트 설계 과정](https://github.com/solid-connection/solid-connect-server/wiki/성능-테스트-설계-과정)
